@@ -10,4 +10,4 @@
     enabled: yes
 
 - name: setup mysql root password
-  ansible.builtin.command: mysql_secure_installation --set-root-pass RoboShop@1
+  ansible.builtin.command: mysql_secure_installation --set-root-pass "{{ lookup('aws_ssm', '/roboshop/{{env}}/mysql_root_pwd, region='us-east-1', decrypt=True ) }}"
